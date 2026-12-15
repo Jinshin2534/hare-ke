@@ -1,0 +1,143 @@
+#input form { text-align:left; margin-top:30px }
+.dates, #events > div, .search { display:flex; gap:12px; align-items:end }
+label { flex:1; min-width:0; font-size:15px }
+input { display:block; width:100%; min-width:0; height:50px; margin-top:5px; padding:8px; border:1.5px solid; border-radius:5px; background:var(--paper); font-size:16px }
+input::-webkit-date-and-time-value { text-align:left }
+#input h2 { margin:36px 0 10px; font-size:16px }
+small { font-weight:500; font-size:12px; margin-left:6px }
+details { border-top:1px solid var(--rule); background:#fffef9d9; padding:0 12px }
+details:last-of-type { border-bottom:1px solid var(--rule) }
+summary { padding:14px 0; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary:after { content:'＋'; float:right }
+details[open] { padding-bottom:12px }
+details[open] summary:after { content:'−' }
+details button { padding:0 10px; font-size:14px; text-decoration:underline; text-underline-offset:4px }
+#events > div { gap:5px; margin-bottom:12px }
+#events button { font-size:22px; text-decoration:none; padding:0 5px }
+#events input { padding:4px }
+#events label:nth-child(2) { flex:1.3 }
+#places button { display:block; text-align:left }
+#status { margin:14px 0; text-align:center }
+.period { font-size:14px; min-height:28px; margin:10px auto; max-width:320px; display:flex; align-items:center; font-family:monospace }
+.period:before { content:''; height:1px; flex:1; background:currentColor; margin:0 12px }
+.period time:first-child { order:-1 }
+#timeline { padding-bottom:0 }
+#strip,.card { background:var(--paper); margin:26px auto; padding:32px 22px; box-shadow:0 6px 24px #11459819 }
+#strip { width:min(100%,360px); font-size:13px }
+#strip img { display:block; width:70%; margin:12px auto }
+#strip strong { font:28px Georgia,serif }
+#strip h3 { font:26px Georgia,serif; text-align:left; margin:22px 0 10px; break-after:avoid }
+.month { display:grid; grid-template-columns:45px 1fr; min-height:44px; text-align:left; break-inside:avoid }
+.month > div { position:relative; border-left:1px solid; padding:0 0 14px 15px }
+.month > div:before { position:absolute; content:''; width:7px; height:7px; background:currentColor; border-radius:50%; left:-4px; top:8px }
+.month p { display:flex }
+.month p b { min-width:38px }
+#strip footer { margin-top:25px; break-inside:avoid }
+.actions { position:sticky; bottom:0; background:var(--paper); padding:15px 10px; border-top:1px solid var(--rule); display:flex; align-items:center; justify-content:center; gap:5% }
+.actions button { margin:0; font-size:14px; letter-spacing:.01em; gap:7px }
+.actions .primary { width:48%; min-height:48px }
+#cards { width:min(800px,90%) }
+#list { display:grid; grid-template-columns:1fr 1.15fr; align-items:start; gap:5%; margin:28px auto }
+#choices { background:var(--paper); border-top:1px solid var(--rule) }
+#choices button { display:grid; grid-template-columns:1.3fr 1fr; width:100%; border-bottom:1px solid var(--rule); font-size:15px }
+#choices span + span { border-left:1px dotted var(--rule) }
+#choices button:hover { background:#e1f5ff }
+#choices button[aria-pressed=true] { background:var(--ink); color:white }
+#picker,.card[hidden] { display:none }
+@media screen and (max-width:740px) {
+  #list { display:block; margin:18px auto; max-width:410px }
+  #choices { display:none }
+  #picker { display:block; width:100%; padding:12px; margin-bottom:12px; font:inherit; color:inherit; background:var(--paper); border:1px solid; border-radius:6px }
+}
+@media screen and (min-width:741px) {
+  #preview { position:sticky; top:20px }
+  #cards { padding-top:0 }
+  #cards .back { margin:0 }
+  #cards .card { min-height:441px; gap:12px }
+}
+.card { padding:24px; border:1px solid; margin:0; display:flex; flex-direction:column; align-items:center; gap:20px }
+.card h2 { display:flex; width:100%; border-bottom:1px dashed; padding-bottom:16px; font-size:19px }
+.card span { flex:1 }
+.card small { display:block; margin:0; font:11px/2 monospace; letter-spacing:.12em }
+.card span + span { border-left:1px dashed }
+.card strong { font-size:24px }
+.card p { text-align:left; font-size:15px; line-height:2; white-space:pre-line }
+.card a { margin-top:auto; width:108px }
+.card svg { width:100%; height:auto }
+.card button { width:100%; font-size:15px; min-height:48px; margin:0 }
+#single { padding-top:3vh }
+#single > img { margin-bottom:14px }
+#single > p { margin:30px auto; max-width:23em }
+#single .card p { font-size:18px; margin:0 }
+
+@media print {
+  body { background:white; color:black; margin:0 }
+  header, dialog, #timeline > :not(#strip), #cards > :not(#list), #list > :not(#preview), .card button { display:none }
+  #timeline,#cards,#list { width:80mm; margin:0; padding:0 }
+  #list { display:block }
+  #strip img { filter:grayscale(1) }
+}
+
+/* 採寸から印刷終了まで同じ組版を保つ */
+#strip.printing, .card.printing { width:80mm; padding:5mm; background:white; box-shadow:none; margin:0 }
+#strip.printing, #strip.printing .period { font-size:10pt }
+.card.printing { border:none; gap:4mm }
+.card.printing a { width:30mm }
+.card.printing button { display:none }
+@media screen {
+  .printing { position:absolute; left:-9999px; top:0; visibility:hidden }
+}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  #input:not([hidden]), #cards:not([hidden]), #single:not([hidden]), details[open] > :not(summary) { animation:arrive .32s ease-out }
+
+  #preview .card:not([hidden]) { animation:draw .32s ease-out }
+  .primary i { transition:translate .2s }
+  .primary:hover i { translate:4px 0 }
+  button:active { scale:.97 }
+}
+@keyframes arrive { from { opacity:.2; translate:0 12px } }
+
+@keyframes draw { from { opacity:.25; transform:translateY(18px) rotate(2deg) } }
+
+.month { cursor:pointer }
+.month button { position:relative; justify-content:flex-start; align-self:start; margin:-10px 0; width:44px }
+.month button svg { width:46px; position:absolute; left:-9px; top:4px; visibility:hidden; color:#ce4a29 }
+.month [aria-pressed=true] svg { visibility:visible }
+@media (hover:hover) {
+  .month:hover { background:#d8f1ff66 }
+  .month:hover [aria-pressed=false] svg { visibility:visible; opacity:.25 }
+}
+.notes p { font-size:14px; line-height:1.9 }
+.notes .ruler { margin:10px auto 18px; font-size:16px; border-bottom:1px solid; padding-bottom:8px;
+  background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px) left bottom / 100% 5px no-repeat }
+.ruler strong { font:38px Georgia,serif }
+#years { display:flex; overflow-x:auto; margin-top:14px; border-block:1px solid var(--rule) }
+#years button { flex:1; min-width:62px; font-family:Georgia,serif }
+#years button:hover { background:var(--ink); color:white }
+#years:has(:only-child) { display:none }
+#strip h3 { scroll-margin-top:30px }
+.actions { flex-wrap:wrap; z-index:1; padding:10px 6px }
+#stamps { flex-basis:100%; font-size:12px; margin-bottom:6px }
+@media screen and (min-width:860px) {
+  #timeline:not([hidden]) { display:grid; width:min(91%,900px); grid-template-columns:1fr 360px; grid-template-rows:auto 1fr; column-gap:9%; align-items:start }
+  .notes { min-width:0 }
+  .notes .back { margin-bottom:32px }
+  .notes p { font-size:16px }
+  .notes .ruler { margin:20px auto 28px }
+  .actions { align-self:start; top:32px; bottom:auto; margin-top:32px; border:0; padding:18px 10px; box-shadow:0 4px 18px #12458312 }
+  #strip { grid-area:1 / 2 / 3 / 3; margin-top:0 }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .month [aria-pressed=true] path { animation:circle .4s ease-out; stroke-dasharray:1 }
+  #strip { animation:unroll .55s cubic-bezier(.25,.6,.35,1) }
+}
+@keyframes circle { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes unroll { from { clip-path:inset(0 0 100%); translate:0 -24px } to { clip-path:inset(0 0 calc(100% - 110vh)); translate:0 } }
+@media print {
+  .month button svg { color:black }
+  .month:hover [aria-pressed=false] svg { visibility:hidden }
+  .month > div:before { box-sizing:border-box; border:3.5px solid }
+  .period:before { height:0; border-top:1px solid }
+}

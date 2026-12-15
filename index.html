@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>日々の年表｜神山まるごと高専 寮編</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/kit.css">
+  <script defer src="vendor/qrcode.js"></script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <button id="home"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 10 18 3l15 7v16l-15 7-15-7zM3 10l15 7 15-7M18 17v16"/><path fill="currentColor" d="m9 7 15 7v6l3-2v-6L12 6Z"/></svg><span>神山まるごと高専<wbr>　寮編</span></button>
+  <nav aria-label="この展示について">
+    <button id="about" aria-haspopup="dialog" aria-controls="hare-ke">ハレとケとは？</button>
+    <button id="help" aria-haspopup="dialog" aria-controls="guide"><b>?</b>使い方</button>
+  </nav>
+</header>
+<main tabindex="-1">
+  <section id="intro">
+    <div class="tie" aria-hidden="true"></div>
+    <img src="styles/move.svg" alt="荷物を背負ったたれ耳の犬と、年表を運ぶ小鳥。" width="600" height="268">
+    <h1><img src="styles/title.svg" alt="日々の年表" width="480" height="88"><img class="seal" src="styles/seal.svg" alt=""></h1>
+    <p>神山の寮で過ごした日々を数えて、<br>長い紙に印刷して、最後の段ボールへ。</p>
+    <button class="primary" data-to="story">年表をつくる<i></i></button>
+    <button class="link" id="sample">HOMEの3年間を見てみる</button>
+  </section>
+  <section id="story" hidden aria-roledescription="導入" aria-label="ハレとケのはなし">
+    <div class="tie" aria-hidden="true"></div>
+    <ol class="pages">
+      <li data-icon="mug">
+        <p class="when">いつもの朝</p>
+        <p>目覚ましを止めて、<br>いつものカップでお茶を飲む。</p>
+        <p>そんな、なんでもない普段の暮らしを<br>昔の人は <b class="ke">ケ<small>褻</small></b> と呼びました。</p>
+      </li>
+      <li data-icon="bowl">
+        <p class="when">寮の毎日</p>
+        <p>食堂でごはんを食べて、授業へ。<br>鮎喰川の音を聞きながら、<br>日が沈むころ、寮に帰る。</p>
+        <p>神山で過ごした毎日も、<br>ひとつひとつが <b class="ke">ケ</b> でした。</p>
+      </li>
+      <li data-icon="star">
+        <p class="when">特別な日</p>
+        <p>お祭りや、冠婚葬祭。<br>晴れ着を着て、ごちそうを囲む。</p>
+        <p>改まった特別な日を<br><b class="hare">ハレ<small>晴</small></b> といいます。</p>
+      </li>
+      <li data-icon="lamp">
+        <p class="when">区切りの日</p>
+        <p>大切な人との別れで<br>日常が途切れたとき、</p>
+        <p>人は自分の手で <b class="hare">ハレ</b> の儀礼を行い、<br>それを区切りに、新しい日常へ<br>移っていきました。</p>
+      </li>
+      <li data-icon="parcel">
+        <p class="when">荷造りの日</p>
+        <p>今はハレが少しずつケに溶けて、<br>ふたつの境目が見えにくくなりました。</p>
+        <p>引っ越しも、段ボールを閉じたら<br>それでおしまい、になりがちです。</p>
+      </li>
+      <li data-icon="house">
+        <p class="when">寮を出る前に</p>
+        <p class="lead">引っ越しに、小さな <b class="hare">ハレ</b> を。</p>
+        <p>寮で過ごした <b class="ke">ケ</b> の日々を数えて、<br>一本の紙にして、最後の段ボールへ。</p>
+        <p>気持ちはそのままで、<br>暮らしに自分の手で区切りをつけます。</p>
+      </li>
+    </ol>
+    <div class="turn">
+      <div class="dots" aria-hidden="true"></div>
+      <button class="primary" id="next">つぎへ<i></i></button>
+      <button class="link" id="skip" data-to="input">とばして年表をつくる</button>
+    </div>
+  </section>
+  <section id="input" hidden>
+    <button class="back" id="cancel">はじめに戻る</button>
+    <div class="chapter" aria-hidden="true"><svg viewBox="-60 -60 120 120"><use href="styles/cloth.svg#key"/></svg></div>
+    <h1>神山の寮で、いつからいつまで？</h1>
+    <p>入寮した日と、寮を出る日を教えてください。</p>
+    <form autocomplete="off">
+      <fieldset class="dorms">
+        <legend>暮らした寮</legend>
+        <label><input type="radio" name="dorm" value="HOME" checked>HOME</label>
+        <label><input type="radio" name="dorm" value="ROOMS">ROOMS</label>
+        <label><input type="radio" name="dorm" value="HOME・ROOMS">両方</label>
+      </fieldset>
+      <div class="dates">
+        <label>入寮日<input name="moveIn" type="date" max="9999-12-31" required></label>
+        <label>退寮日<input name="moveOut" type="date" max="9999-12-31" required></label>
+      </div>
+      <div class="town">
+        <label for="return-at">よく寮に帰った時刻 <small>任意</small></label>
+        <input id="return-at" type="time">
+        <p>神山の日没と重ねて、帰り道の空を描きます。</p>
+        <label class="limit"><input type="checkbox" id="include-weather" checked>神山の雨と雪を年表に加える</label>
+        <p>神山町の代表地点と期間を Open-Meteo に送ります。寮名や帰寮時刻、写真は送りません。</p>
+      </div>
+      <h2>年表に加える <small>任意</small></h2>
+      <details><summary>誕生日・記念日</summary>
+        <p>誕生日は月日だけを使います。</p>
+        <div id="events"></div>
+        <button type="button" data-add="birthday">＋ 誕生日</button>
+        <button type="button" data-add="anniversary">＋ 記念日</button>
+      </details>
+      <details><summary>年表に載せる写真</summary>
+        <p>選んだ写真は白黒で年表に印刷されます。撮影日がないときは更新日を使います。日付は変更できます。写真は端末の外に送りません。</p>
+        <input type="file" id="photos" aria-label="写真" multiple accept="image/*">
+        <label id="folder-control" hidden>フォルダからまとめて追加
+          <input type="file" id="folder" webkitdirectory multiple accept="image/*">
+        </label>
+        <label class="limit"><input id="monthly" type="checkbox">印刷は各月の最初の1枚に絞る</label>
+        <p id="photo-count" aria-live="polite"></p>
+        <div id="album"></div>
+        <p id="photo-status" role="status"></p>
+        <button type="button" id="clear">すべて外す</button>
+      </details>
+      <p id="status" role="status"></p>
+      <button class="primary" type="submit">年表をひらく<i></i></button>
+    </form>
+  </section>
+  <section id="timeline" hidden>
+    <div class="notes">
+      <button class="back" data-to="input">入力を見直す</button>
+      <div class="chapter" aria-hidden="true"><svg viewBox="-60 -60 120 120"><use href="styles/cloth.svg#house"/></svg></div>
+      <h1>神山で過ごした日々</h1>
+      <p id="example" hidden>HOMEの見本です。日付と記念日は架空です。</p>
+      <p class="ruler">紙にすると、約 <strong id="length"></strong> cm</p>
+      <p>気になる月を押すと、紙にも丸が残ります。<br>もう一度押すと消せます。</p>
+      <p id="timeline-notice"></p>
+      <nav id="years" aria-label="年に移動"></nav>
+      <details id="keepsake">
+        <summary>この寮を思い出す印を選ぶ</summary>
+        <div id="symbols" role="group" aria-label="年表の印"></div>
+        <p id="prompt-preview" aria-live="polite"></p>
+      </details>
+    </div>
+    <article id="strip"></article>
+    <div class="actions">
+      <span id="stamps" role="status"></span>
+      <button class="primary" id="print">年表を印刷する</button>
+      <button class="link" data-to="cards">カードを選ぶ<i></i></button>
+    </div>
+  </section>
+  <section id="cards" hidden>
+    <button class="back" data-to="timeline">年表へ</button>
+    <div class="chapter" aria-hidden="true"><svg viewBox="-60 -60 120 120"><use href="styles/cloth.svg#parcel"/></svg></div>
+    <h1>日々を納めるカード</h1>
+    <p>手元にあるものや、やってみたいことから一枚。<br>QRには入退寮日が入ります。窓のカードだけ雨の日数も入ります。</p>
+    <div id="list">
+      <div id="choices" role="group" aria-label="道具と動作"></div>
+      <select id="picker" aria-label="道具と動作を選ぶ"></select>
+      <div id="preview" aria-live="polite"></div>
+    </div>
+    <p>年表とカードを、最後の段ボールに。<br>新しい家まで、どうぞよい旅を。</p>
+    <button class="link" id="finish">入力を消して終了</button>
+  </section>
+  <section id="single" hidden>
+    <img src="styles/move.svg" alt="" width="220" height="98">
+    <div id="one"></div>
+    <p>終わったら、年表とカードを最後の段ボールに納めましょう。</p>
+    <a class="primary" href="./">自分の年表をつくる<i></i></a>
+  </section>
+</main>
+<dialog id="hare-ke" aria-labelledby="about-title">
+  <form method="dialog" class="about-head">
+    <h2 id="about-title">ハレとケとは？</h2>
+    <button aria-label="閉じる" autofocus>×</button>
+  </form>
+  <svg viewBox="0 0 320 62" width="320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cup">
+      <path d="M15 27q1 28 15 27t15-28q-13-3-30 1Zm31 4q19-5 9 9-4 5-12 4M26 18q-5-4 0-10m10 9q-4-4 1-9"/>
+    </g>
+    <path d="M70 39q26-2 51 0m78 0q25 2 51-1" stroke-dasharray="3 5"/>
+    <path d="M138 29l45-1 1 25-47 1ZM159 29v24m-22-12 46-1m-23-12c-27-5-12-26-2-6l2 6c4-23 28-10 0 0M159 29l-10 7m12-7 10 7"/>
+    <use href="#cup" x="244"/>
+  </svg>
+  <p>朝起きて、いつものカップでお茶を飲む。そんな普段の暮らしを<strong>ケ（褻）</strong>といいます。お祭りや冠婚葬祭のような、改まった特別な機会が<strong>ハレ（晴）</strong>です。</p>
+  <p>大切な人の死や別れで日常が途切れたとき、人々は自らの手でハレの儀礼を行い、それを区切りに新たな日常へと移っていきました。</p>
+  <p>今は、特別な日を待たずにごちそうを食べたり、晴れ着を着たりできます。ハレは少しずつケの中に溶け込み、ふたつの境目が見えにくくなりました。</p>
+  <h3>引っ越しに、小さなハレを。</h3>
+  <p>この寮で過ごした日々を数え、一本の紙にして、折ったり、紐で結んだり。気持ちはそのままで、暮らしに自分の手で区切りをつける。それが「日々の年表」です。</p>
+  <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+<dialog id="guide">
+  <h2>使い方</h2>
+  <ol><li>入寮日と退寮日を入れます。</li><li>帰寮時刻を入れると、日没と重ねて帰り道の空を描きます。週末や食事の回数も、一本の紙の中で振り返れます。</li><li>年表で月を押すと丸がつきます。印刷後に書き込んだり、折ったりするときの目印に。用紙幅は80mm、倍率は100%がおすすめです。</li><li>気になるカードを印刷し、年表を折ったり結んだり。年表とカードを最後の段ボールに入れて、新しい家へ。</li></ol>
+  <p>展示では、最後に「入力を消して終了」を押してください。左上の箱からも終了できます。</p>
+  <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+</body>
+</html>

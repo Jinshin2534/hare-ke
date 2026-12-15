@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="540" height="600" viewBox="0 0 540 600">
+  <defs>
+    <filter id="press" x="-15%" width="130%" y="-15%" height="130%">
+      <feTurbulence baseFrequency=".055" numOctaves="3" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="3.2"/>
+    </filter>
+    <g id="mug">
+      <path d="M-41-16Q-35 37-26 42Q15 53 25 39L32-16ZM33-5C72-20 65 32 28 28M-38-13Q-4-7 30-15"/>
+      <path d="M-24-28q7-8 1-15t3-14M-2-30q8-9 1-15t5-15M17-29q7-7 1-14"/>
+      <path fill="currentColor" d="M-24 9q8-13 20 0Q12-5 16 9T-3 32Q-33 17-24 9Z"/>
+    </g>
+    <g id="leaf">
+      <path d="M-29 10L-20 50 18 49 30 9Z M-35 0H36V11H-35Z M0-2Q-2-27-14-50M-1-9L26-40M-1-7L-30-24"/>
+      <path fill="currentColor" d="M-8-32Q-39-36-26-62Q-5-57-8-32M8-20Q9-50 37-49Q40-23 8-20M-12-13Q-48-10-46-34Q-29-40-12-13"/>
+      <path d="M-16 22l4 15m8-15 2 16m9-16-2 16"/>
+    </g>
+    <g id="key">
+      <path d="M-17 9C-34-4-30-46-1-49S36-6 11 9L10 56H-13V42H-4V31H-16V21H-5V10Z"/>
+      <circle cy="-26" r="10"/>
+      <path d="M30-40l9-11m-5 22 14-4M-35-34l-11-5"/>
+    </g>
+    <g id="bird">
+      <path fill="currentColor" d="M-57-11q34 15 41-6C-11-47 25-44 29-14Q34 21 0 28Q-41 34-57-11Z"/>
+      <path d="M30-16l23 9-23 6M-13 26l-7 17-12-1M4 26l9 12 9-6"/>
+      <path d="M-34-2q18 24 30 6" stroke="var(--stock,#10489b)"/>
+      <circle cx="13" cy="-18" r="4" fill="var(--stock,#10489b)" stroke="none"/>
+    </g>
+    <g id="clock">
+      <circle r="39"/><circle r="31" stroke-width="2"/>
+      <path d="M-24 33l-8 13m57-12 8 13M0-22V0L14 8M-8-40Q-34-67-49-28l16 5m42-17Q35-67 50-28l-16 5"/>
+      <path d="M-57-3l-9-4m10 16-11 2m122-15 11-6M55 9l10 1"/>
+    </g>
+    <g id="bowl">
+      <path d="M-49-4q49 5 98 0Q43 35 15 38l1 10h-33V38Q-44 27-49-4ZM-42-6q-2-21 17-17 10-18 28-9 18-7 25 10 14-3 14 16M10-12L56-54M17-9l46-29"/>
+      <path d="M-34 6l8 13m6-12 6 18M-4 8l2 18M12 7L9 24M28 7l-6 13"/>
+    </g>
+    <g id="sock">
+      <path d="M-14-49l41 2-5 54C34 27 12 40-15 46S-63 32-43 17L-18 3Z"/>
+      <path d="M-14-31l39 3m-40 10 39 3m-67 32q16 7 13 31M22 6Q4 7 3 39M-4-47l-1 13M6-46v12m10-12v13"/>
+    </g>
+    <g id="parcel">
+      <path d="M-49-23L2-43 49-24 47 24-3 46-49 25ZM-48-23L-2-2 48-24M-3 44V-2M-25-32L22-13V9L31 4V-16L-15-37M-36 9l17 7m-16 3 10 4"/>
+    </g>
+    <g id="lamp">
+      <path d="M-21-45H23L45-4H-43ZM-3-3v39q-26 3-26 11h60q1-9-26-11V-2M20-2v23M-50-12l-9 10M-56-25l-13 3m126-3 13 4M53-10l10 9"/>
+      <circle cx="20" cy="20" r="4" fill="currentColor"/>
+    </g>
+    <g id="house">
+      <path d="M-45-4L0-48 48-4M-36-9v49h74V-9M-10 39V10H9V39M17-34V-46H30V-22M-29 1h10v12h-10zM18 2h10v12H18Z"/>
+    </g>
+    <g id="cake">
+      <path d="M-43 1Q0-8 43 1V35H-43ZM-42 9Q-32 27-22 11-10 27 0 11 12 27 21 11 31 27 43 9M-54 36H54M-6-4v-23H5v23"/>
+      <path fill="currentColor" d="M1-34Q-14-36 2-55Q14-34 1-34Z"/>
+      <path d="M-25-14l-6-12m51 12 7-16m4 21 14-7"/>
+    </g>
+    <g id="rain">
+      <path d="M-51 2Q-7-75 51 2 33-7 17 3 0-6-17 3-37-6-51 2ZM0-30V42Q-5 58-18 44M-17 2q1-23 17-33Q17-16 17 2M0-32v-11M-45 15l-5 13m21-12-5 14m61-13-4 12m20-13-4 13"/>
+    </g>
+    <g id="camera">
+      <path d="M-52-26h29l8-13h28l8 13h31v61H-52ZM-40-25v-10h8v9M-49-9h28m41 0h30"/>
+      <circle cy="4" r="24"/><circle cy="4" r="16"/><path d="M-10 4q0-8 9-9M31-17h8"/>
+    </g>
+    <g id="star" fill="currentColor"><path d="M-10 0Q0-1 0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0"/></g>
+  </defs>
+  <g fill="none" stroke="currentColor" color="#5099d6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#press)">
+    <use xlink:href="#clock" transform="translate(40 70) rotate(-18) scale(.9)"/>
+    <use xlink:href="#bird" transform="translate(219 68) rotate(8)"/>
+    <use xlink:href="#leaf" transform="translate(404 79) rotate(19) scale(.94)"/>
+    <use xlink:href="#mug" transform="translate(128 223) rotate(-13)"/>
+    <use xlink:href="#key" transform="translate(308 209) rotate(41) scale(1.1)"/>
+    <use xlink:href="#parcel" transform="translate(495 210) rotate(-12)"/>
+    <use xlink:href="#sock" transform="translate(37 365) rotate(14)"/>
+    <use xlink:href="#lamp" transform="translate(221 365) rotate(-15)"/>
+    <use xlink:href="#bowl" transform="translate(400 364) rotate(15)"/>
+    <use xlink:href="#house" transform="translate(128 515) rotate(-15)"/>
+    <use xlink:href="#leaf" transform="translate(313 523) rotate(10)"/>
+    <use xlink:href="#bird" transform="translate(483 523) scale(-1 1) rotate(-8)"/>
+    <g color="#9bd2e9" stroke-width="2">
+      <use xlink:href="#star" x="123" y="92"/><use xlink:href="#star" x="434" y="268"/>
+      <use xlink:href="#star" x="201" y="451"/><use xlink:href="#star" x="524" y="104"/>
+      <circle cx="264" cy="302" r="4"/><circle cx="340" cy="110" r="4"/><circle cx="49" cy="475" r="4"/>
+      <path d="M210 207l9-7m-6 19 16-3M401 504l-6-12m16 14 4-13M109 327l8 10m3-17 7 9"/>
+    </g>
+    <use xlink:href="#clock" transform="translate(580 70) rotate(-18) scale(.9)"/>
+    <use xlink:href="#sock" transform="translate(577 365) rotate(14)"/>
+    <use xlink:href="#parcel" transform="translate(-45 210) rotate(-12)"/>
+  </g>
+</svg>
