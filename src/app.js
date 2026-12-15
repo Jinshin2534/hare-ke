@@ -5,6 +5,7 @@ import { photoDates, photosByMonth } from './photos.js';
 import { ritualCards, findCard } from './cards.js';
 import * as R from './render.js';
 import { PUBLIC_URL } from './config.js';
+import { mountWalk } from './walk-ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#input form');
@@ -281,6 +282,7 @@ function showSingleCard(params) {
     card = findCard(ritualCards(sum, { weather }), id);
   } catch { card = findCard([], id); }
   $('#one').innerHTML = card ? R.card(card) : '<h1>カードが見つかりません</h1>';
+  if (card?.id === 'walk') mountWalk($('#one'));
   $('#single > p').hidden = !card;
   show('single');
 }

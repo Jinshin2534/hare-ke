@@ -265,3 +265,35 @@ body::after { content:""; position:fixed; inset:0; background:url(fibre.svg); op
 @keyframes sway { from { opacity:0; rotate:-12deg; scale:.8 } }
 @keyframes bob { 50% { translate:0 -4px; rotate:3deg } }
 @media print { #story { display:none } }
+
+/* 歩きおさめ */
+.walk { margin-top:34px; padding-top:24px; border-top:3px double var(--rule); text-align:left }
+.walk h2 { font-size:19px; text-align:center; letter-spacing:.08em }
+#single .walk p { font-size:14px; margin:10px 0 16px; max-width:none }
+.walk .pick { display:flex; justify-content:center; align-items:center; min-height:54px; border-radius:4px; background:var(--ink); color:white; font-weight:700; letter-spacing:.12em; cursor:pointer; box-shadow:0 3px 0 var(--paper),0 4px 0 var(--ink) }
+.walk .pick input { position:absolute; width:1px; height:1px; opacity:0 }
+.walk .pick:focus-within { outline:2px solid var(--cord); outline-offset:3px }
+.walk-out { margin-top:22px }
+.walk .orders { display:flex; border:1.5px solid; border-radius:4px; overflow:hidden }
+.walk .orders button { flex:1; font-size:14px; min-height:42px }
+.walk .orders button[aria-pressed=true] { background:var(--ink); color:white }
+.walk .sketch { display:block; width:100%; height:auto; margin:14px 0 4px; background:#e1f5ff80; border-radius:6px; stroke:var(--ink); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
+.walk .sketch circle { fill:var(--paper) }
+.walk .sketch g:first-of-type circle { fill:var(--cord); stroke:var(--cord) }
+.walk .sketch g:first-of-type text { fill:white }
+.walk .sketch text { fill:var(--ink); stroke:none; font:700 12px sans-serif; text-anchor:middle }
+.walk .sketch .n path { fill:none }
+.walk .sum { font-weight:600 }
+.walk .stops { list-style:none; margin:0; padding:0 }
+.walk .stops li { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px dashed var(--rule) }
+.walk .stops label { display:flex; align-items:center; gap:10px; flex:1; font-size:14px; line-height:1.6; cursor:pointer }
+.walk .stops input { width:22px; height:22px; margin:0; flex:none; accent-color:var(--cord) }
+.walk .stops .no { font-size:22px; color:var(--cord); flex:none }
+.walk .stops small { margin:0; font-size:12px }
+.walk .stops img { width:76px; height:76px; object-fit:cover; border-radius:4px; flex:none; border:1px solid var(--rule) }
+.walk .stops li:has(input:checked) { opacity:.45 }
+.walk .stops li:has(input:checked) b { text-decoration:line-through }
+.walk .here { display:flex; margin:14px auto 0 }
+.walk .here-out { text-align:center; font-weight:700; color:var(--cord) }
+.walk .hint { font-size:12px; opacity:.8 }
+@media print { .walk { display:none } }
