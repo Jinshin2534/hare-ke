@@ -1,5 +1,5 @@
 // 儀式カード。紙のカードゲーム（01〜06）と同じ6枚で、アプリはその人の数字を一行添える。
-// カードは OBJECT（モノ）と ACTION（行為）の組。裏の QR から、そのカード 1 枚を開く。
+// カードは OBJECT（モノ）と ACTION（行為）の組。紙のカードは共通のセットで、裏の QR（?card=<id>、全員同じ）からそのカードのページを開く。
 
 /** 紙のカードと同じ並び・名前・文面 */
 export const BASIC_CARDS = [
@@ -35,7 +35,7 @@ export function ritualCards(sum, { walk } = {}) {
   // 写真の撮影場所から、散歩の道すじを自動でつくってある場合
   if (walk?.stops?.length >= 2) {
     extra.walk = { number: `${walk.stops.length} か所・${walk.distance}`,
-      app: `写真を撮った ${walk.stops.length} か所を、撮った順につなぐ道すじができています。裏の QR から、スマホで歩けます。` };
+      app: `年表に選んだ写真から、撮った ${walk.stops.length} か所を撮った順につなぐ道すじができています。` };
   }
   return BASIC_CARDS.map((c) => ({ ...c, ...extra[c.id] }));
 }

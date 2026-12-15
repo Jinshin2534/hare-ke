@@ -242,8 +242,9 @@ function render(sum, extra) {
     button.onclick = () => chooseCard(index);
     $('#choices').append(button);
     $('#picker').add(new Option(`${card.no}　${card.name}`, index));
-    const url = cardUrl(card.id, sum, extra.walk);
-    return R.card(card, url, qrSvg(url));
+    if (card.id !== 'walk' || !extra.walk) return R.card(card);
+    const url = walkUrl(extra.walk);
+    return R.card(card, R.walkHandoff(extra.walk, url, qrSvg(url)));
   }).join('');
   chooseCard(0);
   show('timeline');
@@ -260,12 +261,14 @@ function chooseCard(index) {
 $('#picker').onchange = e => chooseCard(e.target.selectedIndex);
 
 // ---- QR ----
-function cardUrl(id, sum, walk) {
-  const base = PUBLIC_URL || location.origin + location.pathname;
-  // 歩きおさめの道すじは # のあとに入れる（サーバーに送られない）
-  const fragment = id === 'walk' && walk ? `#walk=${encodeStops(walk.stops)}` : '';
+// 紙のカードの QR は全員共通の ?card=<id>。歩きおさめの道すじだけ、画面の QR で # のあとに入れて渡す（サーバーに送られない）
+function cardUrl(id) {
+  return `${PUBLIC_URL || location.origin + location.pathname}?card=${encodeURIComponent(id)}`;
+}
+
+function walkUrl(walk) {
   const theme = currentTheme() === 'warm' ? '&theme=warm' : '';
-  return `${base}?card=${encodeURIComponent(id)}&in=${sum.moveIn}&out=${sum.moveOut}${theme}${fragment}`;
+  return `${cardUrl('walk')}${theme}#walk=${encodeStops(walk.stops)}`;
 }
 
 // 入力で選んだ写真の撮影場所から、散歩の道すじを勝手につくる
@@ -286,12 +289,7 @@ function qrSvg(text) {
 // QR から開いたとき: そのカード 1 枚だけを見せる
 function showSingleCard(params) {
   const id = params.get('card');
-  let card = null;
-  try {
-    const sum = summarize({ moveIn: params.get('in'), moveOut: params.get('out') });
-    card = findCard(ritualCards(sum), id);
-    if (id === 'walk') card = { ...card, app: undefined };
-  } catch { card = findCard([], id); }
+  const card = findCard([], id);
   $('#one').innerHTML = card ? R.card(card) : '<h1>カードが見つかりません</h1>';
   if (card?.id === 'walk') mountWalk($('#one'), decodeStops(new URLSearchParams(location.hash.slice(1)).get('walk')));
   $('#single > p').hidden = !card;
@@ -421,7 +419,7 @@ function paperHeight(item) {
 }
 
 function sizePaper() {
-  const item = !$('#timeline').hidden ? $('#strip') : $('#cards:not([hidden]) .card:not([hidden])');
+  const item = !$('#timeline').hidden ? $('#strip') : null;
   if (!item) return;
   item.classList.add('printing');
   const height = paperHeight(item);
@@ -430,9 +428,6 @@ function sizePaper() {
 
 window.addEventListener('beforeprint', sizePaper);
 $('#print').onclick = () => window.print();
-$('#preview').onclick = e => {
-  if (e.target.closest('button')) window.print();
-};
 window.addEventListener('afterprint', () => {
   $('.printing')?.classList.remove('printing');
   paper.textContent = '';

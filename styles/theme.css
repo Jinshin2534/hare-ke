@@ -56,8 +56,7 @@ details button { padding:0 10px; font-size:14px; text-decoration:underline; text
   #cards .back { margin:0 }
 }
 .card { padding:0; border:0; margin:0; display:flex; flex-direction:column; align-items:center; gap:16px; background:none; box-shadow:none; outline:none }
-.card .face, .card .reverse { width:100%; background:var(--paper); border:1px solid var(--rule); box-shadow:0 6px 24px #11459819 }
-.card .face { aspect-ratio:318 / 502; display:flex; flex-direction:column; align-items:center; gap:14px; padding:clamp(22px,7%,30px) clamp(20px,8.5%,30px) clamp(24px,9%,36px) }
+.card .face, .card .face { aspect-ratio:318 / 502; display:flex; flex-direction:column; align-items:center; gap:14px; padding:clamp(22px,7%,30px) clamp(20px,8.5%,30px) clamp(24px,9%,36px) }
 .card .head { display:flex; width:100%; justify-content:space-between; align-items:flex-start; gap:12px; color:var(--cord); text-align:left; font-family:"Arial Rounded MT Bold","Hiragino Maru Gothic ProN","Arial Black",sans-serif; font-weight:900; line-height:1.08 }
 .card .head b { font-size:clamp(19px,2.4vw,23px); letter-spacing:.01em; -webkit-text-stroke:.5px currentColor }
 .card .head span { font-size:clamp(32px,4.2vw,40px); line-height:.95; margin-top:6px; -webkit-text-stroke:.8px currentColor }
@@ -66,13 +65,9 @@ details button { padding:0 10px; font-size:14px; text-decoration:underline; text
 .card p { margin:0; text-align:center; font-size:13px; line-height:2.2; white-space:pre-line; letter-spacing:.04em }
 .card .app { font-size:12px; line-height:1.8; padding-top:10px; border-top:1px dashed var(--rule); width:100% }
 .card .app small { display:block; margin:0 0 2px; font-size:10px; letter-spacing:.2em; color:var(--cord) }
-.card .reverse { position:relative; aspect-ratio:318 / 502; display:grid; place-items:center; color:var(--cord); overflow:hidden }
-.card .reverse .ribbons { position:absolute; inset:0; width:100%; height:100% }
-.card .reverse a { position:relative; width:34%; background:var(--paper); padding:6px; border:1px solid var(--cord) }
 .card svg { width:100%; height:auto }
 .card button { width:100%; font-size:15px; min-height:48px; margin:0 }
-#preview .card .face, #preview .card .reverse { max-width:340px }
-#single { padding-top:3vh }
+#preview .card .face, #preview #single { padding-top:3vh }
 #single > img { margin-bottom:14px }
 #single > p { margin:30px auto; max-width:23em }
 #single .card { width:min(100%,340px); margin:0 auto }
@@ -87,11 +82,8 @@ details button { padding:0 10px; font-size:14px; text-decoration:underline; text
 }
 
 /* 採寸から印刷終了まで同じ組版を保つ */
-#strip.printing, .card.printing { width:80mm; padding:5mm; background:white; box-shadow:none; margin:0 }
+#strip.printing { width:80mm; padding:5mm; background:white; box-shadow:none; margin:0 }
 #strip.printing, #strip.printing .period { font-size:10pt }
-.card.printing { border:none; gap:4mm }
-.card.printing a { width:30mm }
-.card.printing button { display:none }
 @media screen {
   .printing { position:absolute; left:-9999px; top:0; visibility:hidden }
 }
@@ -148,4 +140,9 @@ details button { padding:0 10px; font-size:14px; text-decoration:underline; text
   .month > div:before { box-sizing:border-box; border:3.5px solid }
   .period:before { height:0; border-top:1px solid }
 }
-.card.printing .face, .card.printing .reverse { box-shadow:none; border-color:#999 }
+#preview .card .face { max-width:340px }
+.handoff { display:flex; gap:16px; align-items:center; width:100%; max-width:340px; padding:14px; border:1px dashed var(--cord); text-align:left }
+.handoff a { flex:none; width:112px; margin:0; background:white; padding:4px }
+.handoff p { margin:0; font-size:12px; line-height:1.8 }
+.handoff b { display:block; font-size:14px; color:var(--cord); margin-bottom:4px }
+@media print { #cards { display:none } }

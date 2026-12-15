@@ -202,7 +202,8 @@ export function timeline(sum, rows, extra, items) {
     <footer>${esc(sum.moveOut)}　この寮を出る日<img src="styles/move.svg" alt=""></footer>`;
 }
 
-export function card(c, url, qr) {
+// キットの紙のカードと同じ表面。カードは印刷せず、画面で見るだけ（紙のカードは共通のセット）。
+export function card(c, more = '') {
   const en = esc(c.en || '').replace(/ (?=\S+$)/, '<br>');
   return `<article class="card">
     <div class="face">
@@ -211,19 +212,16 @@ export function card(c, url, qr) {
       ${c.number ? `<strong>${esc(c.number)}</strong>` : ''}
       <p>${esc(c.text.replace(/この家/g, 'この寮'))}</p>
       ${c.app ? `<p class="app"><small>あなたの数字</small>${esc(c.app)}</p>` : ''}
-    </div>
-    ${url ? `<div class="reverse" aria-label="カードの裏">${ribbons()}
-      <a href="${esc(url)}" target="_blank" rel="noopener" aria-label="カードを別画面で開く">${qr}</a></div>
-    <button class="primary">このカードを印刷</button>` : ''}
+    </div>${more}
   </article>`;
 }
 
-// カードの裏: 紐の結び目が4本。紙のカードの裏と同じ柄
-function ribbons() {
-  const bow = (x, y) => `<g transform="translate(${x} ${y}) scale(.62)"><path d="M0 0C-12-14-48-18-52-2-54 12-14 8 0 0ZM0 0C12-14 48-18 52-2 54 12 14 8 0 0ZM0 0-18 40M0 0 18 40"/></g>`;
-  return `<svg class="ribbons" viewBox="0 0 200 316" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    ${[[118, 44], [54, 114], [88, 196], [152, 268]].map(([x, y]) => `<path d="M0 ${y}H200"/>${bow(x, y)}`).join('')}
-  </svg>`;
+/** 歩きおさめの道すじを、スマホへ渡す QR（画面に出すだけ。印刷しない） */
+export function walkHandoff(walk, url, qr) {
+  return `<div class="handoff">
+    <a href="${esc(url)}" target="_blank" rel="noopener" aria-label="道すじを別画面で開く">${qr}</a>
+    <p><b>この道すじをスマホへ</b>スマホのカメラで読むと、${walk.stops.length} か所の道すじが開きます。QRには撮った場所が入るので、撮影などで人に見せないでください。</p>
+  </div>`;
 }
 
 // 感熱紙で中間色が潰れないように、4×4の網点で階調を表す。
