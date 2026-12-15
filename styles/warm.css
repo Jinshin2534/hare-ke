@@ -16,8 +16,6 @@ html[data-theme=warm] h1,
 html[data-theme=warm] #story .lead,
 html[data-theme=warm] .walk h2 { color:var(--ink) }
 html[data-theme=warm] #story .when,
-html[data-theme=warm] .card .pair small,
-html[data-theme=warm] .card strong { color:var(--cord) }
 html[data-theme=warm] #story .ke { text-decoration-color:#e8b48d }
 html[data-theme=warm] details { background:#fffbe9d9 }
 html[data-theme=warm] #choices button:not([aria-pressed=true]):hover { background:#fbe6cf }

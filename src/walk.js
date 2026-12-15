@@ -81,3 +81,24 @@ export function pickMoments(photos, max = 8) {
   if (sorted.length <= max) return sorted;
   return Array.from({ length: max }, (_, i) => sorted[Math.round(i * (sorted.length - 1) / (max - 1))]);
 }
+
+/**
+ * 道すじを QR の URL に入れる形にする: 'lat,lon,YYYYMMDD;...'（緯度経度は小数 4 桁 ≒ 10m）。
+ * URL の # 以降に入れるので、ページを開いてもサーバーには送られない。
+ */
+export function encodeStops(stops) {
+  return stops.map((s) => [s.lat.toFixed(4), s.lon.toFixed(4), (s.first || s.time || '').slice(0, 10).replace(/-/g, '')].join(',')).join(';');
+}
+
+export function decodeStops(text, max = 10) {
+  if (!text) return [];
+  const out = [];
+  for (const part of String(text).split(';').slice(0, max)) {
+    const [lat, lon, ymd = ''] = part.split(',');
+    const la = Number(lat), lo = Number(lon);
+    if (!Number.isFinite(la) || !Number.isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) continue;
+    const time = /^\d{8}$/.test(ymd) ? `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6)}T00:00:00` : null;
+    out.push({ lat: la, lon: lo, time });
+  }
+  return out;
+}

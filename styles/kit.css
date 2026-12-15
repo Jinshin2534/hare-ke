@@ -75,8 +75,6 @@ body::after { content:""; position:fixed; inset:0; background:url(fibre.svg); op
 .ticket span { flex:none }
 .ticket img { width:40px }
 .ticket::before,.ticket::after { content:""; flex:1; height:3px; border-block:1px solid }
-.card { outline:1px solid; outline-offset:-7px }
-.card.printing { outline:none }
 .card.printing img { filter:grayscale(1) }
 #strip footer { border-top:3px double; padding-top:14px }
 
@@ -297,3 +295,6 @@ body::after { content:""; position:fixed; inset:0; background:url(fibre.svg); op
 .walk .here-out { text-align:center; font-weight:700; color:var(--cord) }
 .walk .hint { font-size:12px; opacity:.8 }
 @media print { .walk { display:none } }
+.walk .pick.again { background:none; color:var(--ink); border:1.5px solid; box-shadow:none; min-height:46px; font-size:14px; order:2 }
+.walk:has(.again) { display:flex; flex-direction:column }
+.walk:has(.again) .walk-out { margin-top:8px; margin-bottom:20px }

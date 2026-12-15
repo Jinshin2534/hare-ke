@@ -205,14 +205,25 @@ export function timeline(sum, rows, extra, items) {
 export function card(c, url, qr) {
   const en = esc(c.en || '').replace(/ (?=\S+$)/, '<br>');
   return `<article class="card">
-    <div class="head"><b lang="en">${en}</b><span>${esc(c.no || '')}</span></div>
-    <h2>${esc(c.name || c.object)}</h2>
-    <p class="pair"><small>OBJECT</small>${esc(c.object)}<small>ACTION</small>${esc(c.action)}</p>
-    ${c.number ? `<strong>${esc(c.number)}</strong>` : ''}
-    <p>${esc(c.text.replace(/この家/g, 'この寮'))}</p>
-    ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="カードを別画面で開く">${qr}</a>
+    <div class="face">
+      <div class="head"><b lang="en">${en}</b><span>${esc(c.no || '')}</span></div>
+      <h2>${esc(c.name || c.object)}</h2>
+      ${c.number ? `<strong>${esc(c.number)}</strong>` : ''}
+      <p>${esc(c.text.replace(/この家/g, 'この寮'))}</p>
+      ${c.app ? `<p class="app"><small>あなたの数字</small>${esc(c.app)}</p>` : ''}
+    </div>
+    ${url ? `<div class="reverse" aria-label="カードの裏">${ribbons()}
+      <a href="${esc(url)}" target="_blank" rel="noopener" aria-label="カードを別画面で開く">${qr}</a></div>
     <button class="primary">このカードを印刷</button>` : ''}
   </article>`;
+}
+
+// カードの裏: 紐の結び目が4本。紙のカードの裏と同じ柄
+function ribbons() {
+  const bow = (x, y) => `<g transform="translate(${x} ${y}) scale(.62)"><path d="M0 0C-12-14-48-18-52-2-54 12-14 8 0 0ZM0 0C12-14 48-18 52-2 54 12 14 8 0 0ZM0 0-18 40M0 0 18 40"/></g>`;
+  return `<svg class="ribbons" viewBox="0 0 200 316" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    ${[[118, 44], [54, 114], [88, 196], [152, 268]].map(([x, y]) => `<path d="M0 ${y}H200"/>${bow(x, y)}`).join('')}
+  </svg>`;
 }
 
 // 感熱紙で中間色が潰れないように、4×4の網点で階調を表す。

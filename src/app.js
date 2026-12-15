@@ -1,7 +1,8 @@
 // 入力を集めて計算し、各区画に描く。
 import { summarize, timelineRows } from './calc.js';
 import { rainSnowDays } from './weather.js';
-import { photoDates, photosByMonth } from './photos.js';
+import { photoSpots, photosByMonth } from './photos.js';
+import { walkRoute, encodeStops, decodeStops, meters } from './walk.js';
 import { ritualCards, findCard } from './cards.js';
 import * as R from './render.js';
 import { PUBLIC_URL } from './config.js';
@@ -117,7 +118,8 @@ $('#photos').onchange = folder.onchange = async e => {
   for (const [i, file] of files.entries()) {
     $('#photo-status').textContent = `写真を白黒にしています　${i+1} / ${files.length}`;
     try {
-      const [date] = await photoDates([file]);
+      const [spot] = await photoSpots([file]);
+      const date = spot?.time?.slice(0, 10);
       if (batch !== id) return;
       const photo = await R.monochrome(file);
       if (batch !== id) return;
@@ -126,6 +128,8 @@ $('#photos').onchange = folder.onchange = async e => {
         <button type="button" aria-label="この写真を外す">×</button>`;
       row.querySelector('img').src = photo.src;
       row.dataset.palette = JSON.stringify(photo.palette);
+      // 撮影場所は散歩の道すじにだけ使う（原本は残さない）
+      if (Number.isFinite(spot?.lat)) row.dataset.spot = JSON.stringify({ lat: spot.lat, lon: spot.lon, time: spot.time });
       row.querySelector('input').value = date || '';
       row.querySelector('button').onclick = () => { row.remove(); updateDates(); };
       album.append(row);
@@ -179,6 +183,7 @@ async function run(input, sampleWeather) {
   form.inert = true;
   try {
     if (album.children.length) extra.photos = collectPhotos(sum, notices);
+    extra.walk = autoWalk();
     if (withWeather) {
       try { extra.weather = sampleWeather ?? await rainSnowDays(place, sum.moveIn, sum.moveOut); }
       catch { notices.push('天気を取得できませんでした。'); }
@@ -224,24 +229,23 @@ function render(sum, extra) {
     jump.onclick = () => heading.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     $('#years').append(jump);
   }
-  const cards = ritualCards(sum, extra);
+  const cards = ritualCards(sum, { walk: extra.walk });
   $('#choices').replaceChildren();
   $('#picker').replaceChildren();
   $('#preview').innerHTML = cards.map((card, index) => {
     const button = document.createElement('button');
-    for (const word of [card.object, card.action]) {
+    for (const word of [`${card.no}　${card.name}`, `${card.object}・${card.action}`]) {
       const span = document.createElement('span');
       span.textContent = word;
       button.append(span);
     }
     button.onclick = () => chooseCard(index);
     $('#choices').append(button);
-    $('#picker').add(new Option(`${card.object}　／　${card.action}`, index));
-    const url = cardUrl(card.id, sum, extra.weather);
+    $('#picker').add(new Option(`${card.no}　${card.name}`, index));
+    const url = cardUrl(card.id, sum, extra.walk);
     return R.card(card, url, qrSvg(url));
   }).join('');
-  // 印刷した帯だけで始められるカードを最初に見せる。
-  chooseCard(Math.max(0, cards.findIndex(card => card.object === '年表')));
+  chooseCard(0);
   show('timeline');
 }
 
@@ -256,11 +260,19 @@ function chooseCard(index) {
 $('#picker').onchange = e => chooseCard(e.target.selectedIndex);
 
 // ---- QR ----
-function cardUrl(id, sum, weather) {
+function cardUrl(id, sum, walk) {
   const base = PUBLIC_URL || location.origin + location.pathname;
-  // 窓のカードの再現に必要な日数だけを、サーバーに送られないフラグメントに入れる。
-  const fragment = id === 'rain' && weather ? `#rain=${weather.rainDays}` : '';
-  return `${base}?card=${encodeURIComponent(id)}&in=${sum.moveIn}&out=${sum.moveOut}${fragment}`;
+  // 歩きおさめの道すじは # のあとに入れる（サーバーに送られない）
+  const fragment = id === 'walk' && walk ? `#walk=${encodeStops(walk.stops)}` : '';
+  const theme = currentTheme() === 'warm' ? '&theme=warm' : '';
+  return `${base}?card=${encodeURIComponent(id)}&in=${sum.moveIn}&out=${sum.moveOut}${theme}${fragment}`;
+}
+
+// 入力で選んだ写真の撮影場所から、散歩の道すじを勝手につくる
+function autoWalk() {
+  const spots = [...album.children].map(row => row.dataset.spot && JSON.parse(row.dataset.spot)).filter(Boolean);
+  const route = walkRoute(spots);
+  return route.stops.length >= 2 ? { stops: route.stops, distance: meters(route.total) } : null;
 }
 
 function qrSvg(text) {
@@ -277,13 +289,11 @@ function showSingleCard(params) {
   let card = null;
   try {
     const sum = summarize({ moveIn: params.get('in'), moveOut: params.get('out') });
-    const rain = new URLSearchParams(location.hash.slice(1)).get('rain');
-    const weather = id === 'rain' && /^\d+$/.test(rain) && Number(rain) <= sum.days
-      ? { rainDays: Number(rain) } : undefined;
-    card = findCard(ritualCards(sum, { weather }), id);
+    card = findCard(ritualCards(sum), id);
+    if (id === 'walk') card = { ...card, app: undefined };
   } catch { card = findCard([], id); }
   $('#one').innerHTML = card ? R.card(card) : '<h1>カードが見つかりません</h1>';
-  if (card?.id === 'walk') mountWalk($('#one'));
+  if (card?.id === 'walk') mountWalk($('#one'), decodeStops(new URLSearchParams(location.hash.slice(1)).get('walk')));
   $('#single > p').hidden = !card;
   show('single');
 }

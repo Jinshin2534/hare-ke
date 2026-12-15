@@ -7,15 +7,18 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const day = (t) => t ? `${+t.slice(0, 4)}年${+t.slice(5, 7)}月${+t.slice(8, 10)}日` : '';
 const MARK = '①②③④⑤⑥⑦⑧⑨⑩';
 
-export function mountWalk(root) {
+export function mountWalk(root, preset = []) {
+  const ready = preset.length >= 2;
   root.insertAdjacentHTML('beforeend', `<div class="walk">
     <h2>歩きおさめの道すじ</h2>
-    <p>この街で撮った写真を選ぶと、撮った場所を、撮った順につなぎます。写真と場所は、この端末の外に出しません。</p>
-    <label class="pick">写真を選ぶ<input type="file" accept="image/jpeg,image/*" multiple></label>
+    <p>${ready
+      ? '年表をつくったときの写真から、撮った場所を撮った順につないだ道すじです。①から歩きはじめましょう。'
+      : 'この街で撮った写真を選ぶと、撮った場所を、撮った順につなぎます。'}写真と場所は、この端末の外に出しません。</p>
+    <label class="pick${ready ? ' again' : ''}">${ready ? '写真を選んで、つくり直す' : '写真を選ぶ'}<input type="file" accept="image/jpeg,image/*" multiple></label>
     <div class="walk-out" aria-live="polite"></div>
   </div>`);
   const out = root.querySelector('.walk-out');
-  let photos = [];
+  let photos = ready ? preset : [];
   let urls = [];
   let order = 'time';
 
@@ -30,6 +33,7 @@ export function mountWalk(root) {
     urls.forEach(URL.revokeObjectURL);
     urls = [];
     const thumb = (p) => {
+      if (!p?.file) return '';
       const url = URL.createObjectURL(p.file);
       urls.push(url);
       return `<img src="${url}" alt="" loading="lazy" onerror="this.remove()">`;
@@ -66,6 +70,8 @@ export function mountWalk(root) {
         : '<p>読める写真がありませんでした。JPEG の写真を選んでください。</p>';
     }
   }
+
+  if (ready) draw();
 
   function here(stops) {
     const msg = out.querySelector('.here-out');
