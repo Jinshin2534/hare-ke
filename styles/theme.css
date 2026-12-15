@@ -54,22 +54,27 @@ details button { padding:0 10px; font-size:14px; text-decoration:underline; text
   #preview { position:sticky; top:20px }
   #cards { padding-top:0 }
   #cards .back { margin:0 }
-  #cards .card { min-height:441px; gap:12px }
+  #cards .card { min-height:560px; gap:14px }
 }
-.card { padding:24px; border:1px solid; margin:0; display:flex; flex-direction:column; align-items:center; gap:20px }
-.card h2 { display:flex; width:100%; border-bottom:1px dashed; padding-bottom:16px; font-size:19px }
-.card span { flex:1 }
-.card small { display:block; margin:0; font:11px/2 monospace; letter-spacing:.12em }
-.card span + span { border-left:1px dashed }
-.card strong { font-size:24px }
-.card p { text-align:left; font-size:15px; line-height:2; white-space:pre-line }
+.card { padding:28px 26px 24px; border:1px solid; margin:0; display:flex; flex-direction:column; align-items:center; gap:18px }
+.card > .head { display:flex; width:100%; justify-content:space-between; align-items:flex-start; gap:12px; color:var(--cord); text-align:left; font-family:"Arial Rounded MT Bold","Hiragino Maru Gothic ProN","Arial Black",sans-serif; font-weight:900; line-height:1.08 }
+.card > .head b { font-size:clamp(22px,3vw,27px); letter-spacing:.01em; -webkit-text-stroke:.5px currentColor }
+.card > .head span { -webkit-text-stroke:.8px currentColor }
+.card > .head span { font-size:clamp(34px,4.6vw,44px); line-height:.9 }
+.card h2 { margin:auto 0 0; padding-top:18px; font-size:clamp(28px,4vw,36px); font-weight:800; letter-spacing:.06em }
+.card .pair { display:flex; align-items:baseline; gap:6px; margin:-6px 0 auto; font-size:13px; text-align:center }
+.card .pair small { margin:0 0 0 8px; font:10px/1 monospace; letter-spacing:.12em; color:var(--cord) }
+.card .pair small:first-child { margin-left:0 }
+.card strong { font-size:22px; color:var(--cord) }
+.card p { text-align:center; font-size:15px; line-height:2.1; white-space:pre-line; letter-spacing:.04em }
 .card a { margin-top:auto; width:108px }
 .card svg { width:100%; height:auto }
 .card button { width:100%; font-size:15px; min-height:48px; margin:0 }
 #single { padding-top:3vh }
 #single > img { margin-bottom:14px }
 #single > p { margin:30px auto; max-width:23em }
-#single .card p { font-size:18px; margin:0 }
+#single .card p { font-size:16px; margin:0 }
+#single .card .pair { margin:-6px 0 auto; font-size:13px }
 
 @media print {
   body { background:white; color:black; margin:0 }

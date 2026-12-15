@@ -55,13 +55,32 @@ export function ritualCards(sum, extra = {}) {
     number: `${sum.weekends} 回`,
   });
 
-  return cards.concat(BASIC_CARDS);
+  return cards.map(named).concat(BASIC_CARDS);
+}
+
+// カードの通し番号・名前・英語の名前（紙のカードと同じ並び）
+const NAMES = {
+  omamori: ['01', 'お守り', 'Good Luck Charm'],
+  cans: ['02', 'ふたつの缶', 'Two Cans'],
+  neighbor: ['03', 'ひとことのお菓子', 'Sweet Note'],
+  walk: ['04', '歩きおさめ', 'Last Walk'],
+  tear: ['05', 'ふたつに破る', 'Torn in Two'],
+  seal: ['06', '最後の封', 'Last Seal'],
+  candle: ['07', '最後の灯り', 'Last Light'],
+  string: ['08', '日々の紐', 'Days of String'],
+  fold: ['09', '年表のお守り', 'Folded Days'],
+  rain: ['10', '窓みがき', 'Window Wipe'],
+  weekend: ['11', '週末のタグ', 'Weekend Tag'],
+};
+function named(card) {
+  const [no, name, en] = NAMES[card.id] || ['', card.object, ''];
+  return { ...card, no, name, en };
 }
 
 // ブレストから出た定番の儀式（数字によらない）
 export const BASIC_CARDS = [
   { id: 'omamori', object: '捨てるもの', action: '切り取る', icon: 'scissors',
-    text: '捨てるものの一部を切り取ってポチ袋に入れ、お守りとして新しい家へ持っていく段ボールに詰める。' },
+    text: '手放すモノの一部を切り取り、ポチ袋に納める。そして、それを新しい家に持っていく段ボールに忍ばせる。' },
   { id: 'cans', object: '缶', action: '納める', icon: 'can',
     text: '「この家で大事にしていたもの」「次の家で大事にしたいもの」の缶に、それぞれひとつずつ入れる。' },
   { id: 'neighbor', object: 'お菓子', action: '渡す', icon: 'gift',
@@ -72,7 +91,7 @@ export const BASIC_CARDS = [
     text: '一枚の紙を二つに破り、片方をこの家に、片方を新しい家に置く。' },
   { id: 'seal', object: '最後の段ボール', action: '封をする', icon: 'box',
     text: '儀式を終えた年表を最後の段ボールに入れ、封をする。' },
-];
+].map(named);
 
 export function findCard(cards, id) {
   return cards.find((c) => c.id === id) || BASIC_CARDS.find((c) => c.id === id) || null;

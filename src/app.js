@@ -6,6 +6,7 @@ import { ritualCards, findCard } from './cards.js';
 import * as R from './render.js';
 import { PUBLIC_URL } from './config.js';
 import { mountWalk } from './walk-ui.js';
+import { currentTheme, setTheme } from './theme.js';
 
 const $ = (sel) => document.querySelector(sel);
 const form = $('#input form');
@@ -327,6 +328,14 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') forward();
   if (e.key === 'ArrowLeft') turnPage(page - 1);
 });
+
+function themeButton() {
+  const warm = currentTheme() === 'warm';
+  $('#theme').setAttribute('aria-pressed', warm);
+  $('#theme').setAttribute('aria-label', warm ? '色を青にもどす' : '色を生成りと朱にする');
+}
+$('#theme').onclick = () => { setTheme(currentTheme() === 'warm' ? 'blue' : 'warm'); themeButton(); };
+themeButton();
 
 $('#about').onclick = () => $('#hare-ke').showModal();
 $('#help').onclick = () => $('#guide').showModal();

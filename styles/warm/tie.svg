@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" fill="none" stroke="#c4553b" stroke-width="4" stroke-linecap="round">
+  <defs>
+    <path id="bow" d="M3 39C31 42 66 36 81 38C48 42 12 9 35 6Q60 1 80 36C94 1 137 1 128 18Q121 36 79 39C104 39 133 42 157 39M81 39Q58 66 29 60M80 39C100 42 106 68 138 67"/>
+  </defs>
+  <use href="#bow"/>
+  <use href="#bow" transform="translate(0 4)" stroke-width="1.5"/>
+  <path d="M74 32l13 2-1 13-14-3Z" fill="#fffbe9"/>
+</svg>

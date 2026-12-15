@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 268" fill="#fffbe9" stroke="#5b2318" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+ <style>
+  @media screen and (prefers-reduced-motion:no-preference) {
+   #bird { animation:hop 5.2s ease-in-out .45s infinite; transform-origin:120px 230px }
+   #tail { animation:wag 3.8s ease-in-out .3s infinite; transform-origin:201px 155px }
+   #eye { animation:blink 4.6s ease 1.8s infinite; transform-origin:453px 130px }
+   #dog { animation:breathe 3.2s ease-in-out infinite; transform-origin:300px 230px }
+   #ear { animation:flop 6.8s ease-in-out 2.6s infinite; transform-origin:415px 108px }
+  }
+  /* ぴょん、ぴょん、と跳ねて、首をかしげて、しばらく休む */
+  @keyframes hop {
+   0%,6%,14%,40%,100% { transform:none }
+   3% { transform:translateY(-14px) rotate(5deg) }
+   10% { transform:translate(4px,-11px) rotate(-3deg) }
+   20%,32% { transform:rotate(-7deg) }
+   62% { transform:translateX(2px) }
+   66% { transform:translate(2px,-6px) rotate(3deg) }
+   70%,100% { transform:none }
+  }
+  /* しっぽは時々だけ、ぱたぱた */
+  @keyframes wag {
+   0%,40%,100% { transform:none }
+   5%,15%,25% { transform:rotate(16deg) }
+   10%,20%,30% { transform:rotate(-3deg) }
+  }
+  @keyframes blink { 0%,4%,100% { transform:none } 2% { transform:scaleY(.1) } }
+  @keyframes breathe { 50% { transform:scaleY(1.012) } }
+  /* たれ耳がふわっと揺れる */
+  @keyframes flop {
+   0%,24%,100% { transform:none }
+   6% { transform:rotate(9deg) }
+   13% { transform:rotate(-4deg) }
+   19% { transform:rotate(2deg) }
+  }
+ </style>
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f0a77f"/><stop offset="1" stop-color="#fff1dc"/></linearGradient>
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+   <feTurbulence type="fractalNoise" baseFrequency=".067" numOctaves="3" result="noise"/>
+   <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.6"/>
+  </filter>
+ </defs>
+ <g filter="url(#ink)">
+  <path fill="url(#sky)" stroke="none" d="M92 219C115 46 267-9 390 35Q502 72 523 217Z"/>
+  <path stroke="none" d="M50 125q10-17 42-18c1-26 43-32 53-14 19-41 75-26 73 4q28 1 34 25ZM388 90q7-14 27-14c-4-27 44-40 53-9 18-8 36 6 38 23Z"/>
+  <path fill="none" stroke-width="3" d="M108 74q15-5 22 6 2-15 15-20m14-13q8-3 14 4 1-9 9-12M38 240l60-1m32 1q183-4 300 0m22-1 79 1m14 0h22m-48-14-3-11m10 12 9-15m-1 16 10-4M66 228l-7-9m16 7 2-15"/>
+  <!-- 神山の山肌、杉と川 -->
+  <g stroke-width="2.8">
+    <path fill="#dcd3a2" d="M46 174Q90 124 115 128Q165 69 197 110T282 144L343 118Q395 66 419 94Q467 50 492 84T561 143L538 174Z"/>
+    <path fill="#b3a76c" d="M46 177q61-63 103-31l46-24 158 23q84-70 133-37l37 19q19-13 52 42l-58 12Z"/>
+    <path fill="#f3d7b8" d="M15 180q72-12 170-5l385-4-31 12 42 7H31l24-6Z"/>
+    <path d="M45 198h36m11 0h8m432 1h36"/>
+    <path fill="#5b2318" d="M71 175l15-44 15 44zm29 0 21-70 19 70zm30 0 13-46 15 46zm389-4 9-36 14 36zm23-1 14-55 16 55Z"/>
+  </g>
+  <!-- A houseplant and two parcels -->
+  <path d="M338 119q3-45-14-74m14 49 24-32m-26 14-24-14" fill="none"/>
+  <path fill="#5b2318" d="M329 54Q303 42 311 16q24 4 18 38M346 85q0-32 33-38-3 27-33 38M326 71q-25 5-35-17 19-7 35 17"/>
+  <path d="M305 100l61-4-7 60-42 2Z"/><path d="M302 95l66-4 1 12-66 4Z"/>
+  <path d="M205 95l110-3 3 73-115-1Z"/>
+  <path d="M246 95l22-1v27l-6-4-7 5-9-5Z" fill="#f7c9a4"/>
+  <path d="M216 136h19m-19 8h11" stroke-width="3"/>
+  <path d="M226 97l7-53 63 6-4 45Z" transform="rotate(-5 260 90)"/>
+  <path d="M253 48h18l-1 15-9-3-8 4Z" fill="#5b2318"/>
+  <!-- Long dog -->
+  <g id="dog">
+  <path fill="#5b2318" d="M254 184q-31 58-45 42-12-16 21-44m173 9q-15 42-30 39-21-1 0-34"/>
+  <path id="tail" d="M205 168q-40-4-45-33c-4-26 19-20 19-4 1 14 19 21 39 20"/>
+  <path d="M205 195c-20-9-17-49 15-46q87 5 156-2c19-1 14-51 62-50 24 0 35 16 37 37l46 2q13 1 8 19-7 29-69 26l-20-1q-4 14-18 20c39 7 44 34 18 30l-42-22q-90 11-151-1-8 25-26 24-14-1-6-16l6-10q-11-2-16-10Z"/>
+  <path id="ear" fill="#5b2318" d="M417 107c-22-8-55 23-60 50-5 29 29 34 41 16 11-17 1-41 19-66Z"/>
+  <g id="eye"><ellipse cx="453" cy="130" rx="7" ry="9"/><circle cx="455" cy="131" r="3"/></g>
+  <path fill="#5b2318" d="M518 134q12-8 19 0 3 11-13 17-14-8-6-17"/>
+  <path fill="none" d="M464 158q7 7 15 1m-76 27 7 12M181 188l-14 2m12 9-8 5m379-68 13-7m-12 18 16 1" stroke-width="3"/>
+  <path d="M263 151q-4 41 1 58l18 2-1-60Z" fill="#f7c9a4"/>
+  </g>
+  <!-- Paper courier -->
+  <g id="bird">
+  <path d="M123 211l-4 18-10-1m29-18 7 14 9-3" fill="none"/>
+  <path fill="#5b2318" d="M153 180q-18-35-38 2-5 14-30 7 16 35 54 25 16-5 14-34Z"/>
+  <path d="M144 183l20 5-16 6Z"/><circle cx="136" cy="180" r="2" stroke="white"/>
+  <path d="M119 198Q84 185 69 169q-9-10-23-1l-21 29q15-10 27 1 34 29 62 14Z"/>
+  <path d="M102 208q16 6 22-10M59 177l-8 10m21 0-6 8m19 1-5 8" fill="none" stroke-width="3"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,34 @@
+/* 色ちがい「生成りと朱」: 生成りの紙、朱の見出し、焦げ茶の文字。html[data-theme=warm] のときだけ効く */
+html[data-theme=warm] { --ink:#5b2318; --paper:#fffbe9; --rule:#ecc9a6; --cord:#c4553b }
+html[data-theme=warm] body { background-image:linear-gradient(#e9b99133 1px,transparent 1px),linear-gradient(90deg,#e9b99133 1px,transparent 1px) }
+html[data-theme=warm] .tie::after { background-image:url(warm/tie.svg) }
+@media screen {
+  html[data-theme=warm] body { background-color:#f6ead6 }
+  html[data-theme=warm] body::before { background:#b8513a url(warm/cloth.svg) center / 470px }
+  html[data-theme=warm] body:has(#intro:not([hidden])),
+  html[data-theme=warm] body:has(#story:not([hidden])) { background:#b8513a }
+  html[data-theme=warm] body:has(#intro:not([hidden])) header,
+  html[data-theme=warm] body:has(#story:not([hidden])) header { background:linear-gradient(#b8513a 40%,transparent) }
+  html[data-theme=warm] #intro:not([hidden]),
+  html[data-theme=warm] #story:not([hidden]) { box-shadow:0 9px 28px #4a170c44 }
+}
+html[data-theme=warm] h1,
+html[data-theme=warm] #story .lead,
+html[data-theme=warm] .walk h2 { color:var(--ink) }
+html[data-theme=warm] #story .when,
+html[data-theme=warm] .card .pair small,
+html[data-theme=warm] .card strong { color:var(--cord) }
+html[data-theme=warm] #story .ke { text-decoration-color:#e8b48d }
+html[data-theme=warm] details { background:#fffbe9d9 }
+html[data-theme=warm] #choices button:not([aria-pressed=true]):hover { background:#fbe6cf }
+html[data-theme=warm] .month:hover { background:#f6dcc066 }
+html[data-theme=warm] .vignette { --sun:#f8dcc0 }
+html[data-theme=warm] .vignette:nth-of-type(even) { --sun:#efe0b4 }
+html[data-theme=warm] .walk .sketch { background:#f8e2c880 }
+
+/* 色の切りかえ */
+#theme { gap:7px; font-size:14px; letter-spacing:.06em }
+#theme b { width:20px; height:20px; border-radius:50%; border:2px solid currentColor; background:linear-gradient(135deg,#114598 50%,#c4553b 50%) }
+html[data-theme=warm] #theme b { background:linear-gradient(135deg,#c4553b 50%,#114598 50%) }
+@media (max-width:600px) { #theme span { display:none } }
+@media print { #theme { display:none } }

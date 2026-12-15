@@ -203,12 +203,13 @@ export function timeline(sum, rows, extra, items) {
 }
 
 export function card(c, url, qr) {
+  const en = esc(c.en || '').replace(/ (?=\S+$)/, '<br>');
   return `<article class="card">
-    <div class="ticket"><span>神山・寮編</span><img src="styles/seal.svg" alt=""><span>儀式カード</span></div>
-    <h2><span><small>OBJECT</small>${esc(c.object)}</span>
-      <span><small>ACTION</small>${esc(c.action)}</span></h2>
+    <div class="head"><b lang="en">${en}</b><span>${esc(c.no || '')}</span></div>
+    <h2>${esc(c.name || c.object)}</h2>
+    <p class="pair"><small>OBJECT</small>${esc(c.object)}<small>ACTION</small>${esc(c.action)}</p>
     ${c.number ? `<strong>${esc(c.number)}</strong>` : ''}
-    <p>${esc(c.text.replace(/^この家/, 'この寮'))}</p>
+    <p>${esc(c.text.replace(/この家/g, 'この寮'))}</p>
     ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="カードを別画面で開く">${qr}</a>
     <button class="primary">このカードを印刷</button>` : ''}
   </article>`;
