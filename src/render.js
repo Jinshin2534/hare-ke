@@ -188,7 +188,7 @@ export function timeline(sum, rows, extra, items) {
       </button><div>${homeward(r.ym, extra.returnAt, sum)}${plant(r.month)}${marks}${pictures.length ? `<small>写真 ${photos.counts[r.ym]}枚</small>${photoTicks(photos.counts[r.ym])}` : ''}${film}</div>
     </div>${inserts[index]}`;
   }).join('');
-  return `<div class="imprint"><img src="styles/title.svg" alt="日々の年表"><img src="styles/seal.svg" alt=""></div><p class="campus">神山まるごと高専　${esc(extra.dorm)}</p>${period(sum)}
+  return `<div class="imprint"><img src="styles/title.svg" alt="ハレとケ"><img src="styles/seal.svg" alt=""></div><p class="campus">神山まるごと高専　${esc(extra.dorm)}</p>${period(sum)}
     ${vignette(items[0], 0)}
     ${townSky(extra.region, extra.weather, extra.sample)}
     ${extra.returnAt ? `<div class="homeward"><b>${esc(extra.returnAt)}　寮への帰り道</b>
